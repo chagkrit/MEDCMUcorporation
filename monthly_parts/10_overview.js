@@ -76,7 +76,7 @@ function rOverview(p){
   if (!HMM[st.hm]) st.hm = "eng";
   let h = `<div class="controls"><div class="ctl">เดือน ${moSeg("oMo", mo, sc)}</div>
     <div class="ctl">ประเภท ${seg("oSc", [{v:"owned", t:"Owned"}, {v:"earned", t:"Earned"}], sc)}</div></div>
-   <p class="note">${sbadge(mo, sc)} <span class="msrc">แหล่งข้อมูล: ${srcOf(mo, sc)}</span> · ${MONOTE} · ลูกศร % เทียบเดือนก่อน แสดงเฉพาะเมื่อทั้งสองเดือนครบเดือนและมาจากไฟล์ประเภทเดียวกัน ·
+   <p class="note">${sbadge(mo, sc)} <span class="msrc">แหล่งข้อมูล: ${srcOf(mo, sc)}</span> · ${MONOTE} · ลูกศร % เทียบเดือนก่อน แสดงเฉพาะเมื่อทั้งสองเดือนครบเดือนและมาจากไฟล์ประเภทเดียวกัน ·${sc === "earned" ? ' <b>Earned มีช่วงหน่วง:</b> ระบบยังเก็บโพสต์ย้อนหลังหลังสิ้นเดือน เดือนที่ดึงหลังจบเดือนไม่กี่วัน (เช่น พ.ย.) อาจยังไม่ครบ ลูกศร % ของ Earned จึงอาจต่ำกว่าจริง ·' : ''}
    <b>Owned</b> = บัญชีทางการของแบรนด์ · <b>Earned</b> = โพสต์ของผู้อื่นที่กล่าวถึงแบรนด์</p>`;
   if (!ok) h += emptyMsg(mo, sc);
   else {
